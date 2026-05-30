@@ -1,0 +1,28 @@
+Scenario B: Generating Failure (0x01) Responses (Bonus 2)
+
+If the server is currently in the IDLE (0x00) state and a client attempts to execute OP_STOP_RUN (0xA2), the server safely flags it as an out-of-order request and rejects it.
+
+Terminal 2 (Run Client 2 in Failure Simulation Mode):
+
+Logs:
+
+agios@agios-Precision-5540:~/sonatus_coding_test$ ./client 2 fail
+[CLIENT] Online. ID: 2 | Running in Mode: fail
+
+--- Injecting Out-Of-Sequence Opcode Error (OP_STOP_RUN dispatched while Server is IDLE) ---
+[CLIENT] Dispatched OpCode: 0xa2
+[CLIENT][RESP RECVD] Return Code: FAILURE (0x01)
+
+
+Terminal 1 (Server Log Window Output):
+
+Logs:
+
+agios@agios-Precision-5540:~/sonatus_coding_test$ ./server
+==========================================
+   STATE MACHINE IPC SERVER STARTING      
+==========================================
+
+[SERVER][REQ] Processing request from Client 2 | OpCode: 0xa2 | Current Server State: 0x0
+[SERVER][WARN] Invalid Operation requested for current state!
+[SERVER][RESP] Sent Code (1) to Client ID: 2

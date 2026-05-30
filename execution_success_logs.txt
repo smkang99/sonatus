@@ -1,0 +1,55 @@
+Scenario A: Successful State Transitions (Normal Operations)
+
+Terminal 1 (Start Server): 
+
+executing command : ./server
+
+Logs:
+
+==========================================
+   STATE MACHINE IPC SERVER STARTING      
+==========================================
+
+
+Terminal 2 (Execute Client 1 in Success Mode):
+
+executing command: ./client 1 Success
+
+Logs:
+
+[CLIENT] Online. ID: 1 | Running in Mode: success
+
+--- Triggering IDLE -> READY ---
+[CLIENT] Dispatched OpCode: 0xa0
+[CLIENT][RESP RECVD] Return Code: SUCCESS (0x00)
+[CLIENT][BROADCAST] Server moved from State 0 to State 1
+
+--- Triggering READY -> RUNNING ---
+[CLIENT] Dispatched OpCode: 0xa1
+[CLIENT][RESP RECVD] Return Code: SUCCESS (0x00)
+[CLIENT][BROADCAST] Server moved from State 1 to State 2
+
+--- Triggering RUNNING -> CLOSING -> IDLE ---
+[CLIENT] Dispatched OpCode: 0xa2
+[CLIENT][RESP RECVD] Return Code: SUCCESS (0x00)
+[CLIENT][BROADCAST] Server moved from State 2 to State 3
+[CLIENT][BROADCAST] Server moved from State 3 to State 0
+
+
+Teminal 1 
+
+Logs:
+
+[SERVER][REQ] Processing request from Client 1 | OpCode: 0xa0 | Current Server State: 0x0
+[SERVER][RESP] Sent Code (0) to Client ID: 1
+[SERVER][NOTIFY] State Changed: 0 -> 1
+
+[SERVER][REQ] Processing request from Client 1 | OpCode: 0xa1 | Current Server State: 0x1
+[SERVER][RESP] Sent Code (0) to Client ID: 1
+[SERVER][NOTIFY] State Changed: 1 -> 2
+
+[SERVER][REQ] Processing request from Client 1 | OpCode: 0xa2 | Current Server State: 0x2
+[SERVER][RESP] Sent Code (0) to Client ID: 1
+[SERVER][NOTIFY] State Changed: 2 -> 3
+[SERVER][STATE] Execution in CLOSING state. Performing maintenance/cleanup...
+[SERVER][NOTIFY] State Changed: 3 -> 0
